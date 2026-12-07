@@ -1,6 +1,6 @@
 import { asset } from "./site";
 
-export type Poster = { id: string; title: string; src: string; year?: number; score?: number; kind: "movie" | "series"; baked?: boolean };
+export type Poster = { id: string; title: string; src: string; year?: number; score?: number; kind: "movie" | "series" | "anime"; baked?: boolean };
 
 const p = (id: string, title: string, kind: Poster["kind"], year?: number, score?: number, baked?: boolean): Poster => ({
   id, title, kind, year, score, baked, src: asset(`/posters/${id}.webp`),

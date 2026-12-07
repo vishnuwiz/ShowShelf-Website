@@ -9,6 +9,7 @@ import { Reveal } from "../ui/Reveal";
 import { PosterCard } from "../ui/Poster";
 import { animeGenres, discoverRails, discoverTabs, genres, type DiscoverTab } from "@/lib/data";
 import { haptic } from "@/lib/haptics";
+import { useAnime } from "@/lib/jikan";
 
 const animeTones = [
   "linear-gradient(150deg,#c6ff4d33,#111216 70%)",
@@ -24,6 +25,7 @@ export function Discover() {
   const [genre, setGenre] = useState<string | null>(null);
   const [shuffle, setShuffle] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
+  const anime = useAnime();
   const current = discoverTabs.find((t) => t.id === tab)!;
 
   const scrollRail = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * Math.min(640, rail.current.clientWidth * 0.8), behavior: "smooth" });
@@ -101,7 +103,18 @@ export function Discover() {
                   </div>
                 </motion.div>
               ))}
-            {tab === "anime" &&
+            {tab === "anime" && anime.length > 0 &&
+              anime.map((p) => (
+                <motion.div
+                  key={p.id}
+                  variants={{ hidden: { opacity: 0, y: 40, scale: 0.94 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 140, damping: 16 } } }}
+                  className="w-[200px] shrink-0 snap-start sm:w-[230px]"
+                >
+                  <PosterCard poster={p} score />
+                  <div className="mt-4"><p className="line-clamp-2 text-[15px] font-semibold">{p.title}</p><p className="text-sm text-mute">{[p.score && `★ ${p.score.toFixed(1)}`, p.year].filter(Boolean).join(" · ") || "Anime"}</p></div>
+                </motion.div>
+              ))}
+            {tab === "anime" && anime.length === 0 &&
               animeGenres.map((g, i) => (
                 <motion.div
                   key={g}

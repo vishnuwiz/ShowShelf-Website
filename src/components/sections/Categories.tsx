@@ -2,10 +2,8 @@ import { Clapperboard, Tv, Sparkles } from "lucide-react";
 import type { ReactNode } from "react";
 import { SectionHead } from "../ui/Bits";
 import { Reveal, Stagger, StaggerItem } from "../ui/Reveal";
-import { PosterCard } from "../ui/Poster";
-import { posters, type Poster } from "@/lib/data";
-
-type Fan = { p: Poster; x: string; y: string; r: number; w: string; z: number };
+import { FanPosters, AnimeFan } from "../ui/Fan";
+import { posters } from "@/lib/data";
 
 function Panel({
   icon, name, kicker, blurb, bullets, children, tone,
@@ -15,14 +13,14 @@ function Panel({
       <div tabIndex={0} className="absolute inset-0 rounded-[28px] outline-none" aria-label={`${name}: ${blurb}`} />
       <div aria-hidden className="absolute inset-0 transition-opacity duration-700" style={{ background: tone }} />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_100%,rgba(17,18,22,.95),transparent_60%)]" />
-      <div className="relative flex h-full flex-col justify-between p-7 sm:p-9">
+      <div className="relative flex h-full flex-col p-7 sm:p-9">
         <div className="flex items-center justify-between">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-lime backdrop-blur-sm transition-transform duration-500 group-hover/p:rotate-[-8deg] group-hover/p:scale-110">{icon}</span>
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-white/60">{kicker}</span>
         </div>
-        <div className="relative z-10 mt-[300px] lg:mt-[340px]">
-          <h3 className="font-display text-5xl font-bold tracking-tight sm:text-6xl">{name}</h3>
-          <p className="mt-3 max-w-xs text-[15px] text-white/70">{blurb}</p>
+        <div className="relative z-10 mt-[310px]">
+          <h3 className="font-display text-5xl font-bold leading-none tracking-tight sm:text-6xl">{name}</h3>
+          <p className="mt-4 min-h-[3.5rem] max-w-xs text-[15px] text-white/70">{blurb}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {bullets.map((b) => (
               <li key={b} className="rounded-full bg-white/[0.08] px-3 py-1 text-xs font-medium text-white/80 transition-colors group-hover/p:bg-lime/15 group-hover/p:text-lime">{b}</li>
@@ -32,24 +30,6 @@ function Panel({
       </div>
       {children}
     </StaggerItem>
-  );
-}
-
-function FanPosters({ fans }: { fans: Fan[] }) {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[70px] h-[300px]">
-      {fans.map((f, i) => (
-        <div
-          key={f.p.id}
-          className="absolute transition-transform duration-700 ease-[var(--ease-spring)]"
-          style={{ left: f.x, top: f.y, width: f.w, zIndex: f.z, ["--r" as string]: `${f.r}deg` }}
-        >
-          <div className="[transform:rotate(var(--r))] transition-transform duration-700 ease-[var(--ease-spring)] group-hover/p:[transform:translateY(-14px)_rotate(calc(var(--r)*1.5))]" style={{ transitionDelay: `${i * 40}ms` }}>
-            <PosterCard poster={f.p} tilt={false} />
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -110,14 +90,14 @@ export function Categories() {
           </Panel>
           <Panel
             icon={<Sparkles size={20} />} name="Anime" kicker="Anime"
-            blurb="Discover anime and read MyAnimeList reviews, right next to everything else."
+            blurb="Discover anime and read MyAnimeList reviews, next to everything else."
             bullets={["Jikan data", "MyAnimeList reviews", "Same shelf"]}
             tone="linear-gradient(160deg,#1e2a10 0%,#12150e 60%)"
           >
-            <AnimeArt />
+            <AnimeFan fallback={<AnimeArt />} />
           </Panel>
         </Stagger>
-        <Reveal><p className="mt-6 text-xs text-mute/80">Poster artwork shown is supplied through TMDB and belongs to its respective owners. Anime artwork on this page is original.</p></Reveal>
+        <Reveal><p className="mt-6 text-xs text-mute/80">Poster artwork is supplied through TMDB, and anime artwork loads live from MyAnimeList through Jikan. All artwork belongs to its respective owners.</p></Reveal>
       </div>
     </section>
   );
