@@ -1,7 +1,10 @@
-/** Single place to configure links. Set a store URL to a string and its button goes live. */
+/**
+ * Root configuration for the whole site (links, URL, base path).
+ * next.config.ts reads from here too. Set a store URL to a string and its button goes live.
+ */
 export const site = {
   name: "ShowShelf",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishnuwiz.github.io/ShowShelf-Website",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://showshelfapp.netlify.app",
   tagline: "Every story. One shelf.",
   description:
     "ShowShelf is a personal tracker for movies, series and anime. Discover, collect and keep track of every story you love.",
