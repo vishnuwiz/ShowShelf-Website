@@ -40,3 +40,7 @@ public/brand            original logo, wordmark and icon SVGs from the app repo
 - Home, Library, Calendar, Profile and Discover phones are real screenshots. The title page and the interactive demos are recreations with illustrative data, and are labelled as such on the page.
 - Third-party scores and reviews are sample UI only, with sources named. No real reviews are shown.
 - Keep the TMDB attribution in the footer. Review `/privacy` and `/terms` before the app is published.
+
+## Deploy on Netlify
+
+`netlify.toml` runs `npm run build` and publishes `out/`. No base path is needed; the site is served from the domain root (https://showshelfapp.netlify.app).
