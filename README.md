@@ -1,34 +1,42 @@
 # ShowShelf website
 
-Marketing site for [ShowShelf](https://github.com/vishnuwiz/ShowShelf), the movie, series and anime tracker.
+Official marketing site for [ShowShelf](https://github.com/vishnuwiz/ShowShelf), the movie, series and anime tracker.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies.
+**Stack:** Next.js (static export), TypeScript, Tailwind CSS v4, Motion, Lucide.
 
-## Run locally
+## Develop
 
 ```sh
-python3 -m http.server 8000
-# open http://localhost:8000
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in ./out
+npm run lint       # type check
 ```
 
-## Deploy (GitHub Pages)
+## Configure
 
-Settings → Pages → Deploy from a branch → `main` / root.
+Everything you are likely to change lives in `src/lib/site.ts`:
+
+- `stores.googlePlay` / `stores.appStore`: set a URL and the "Coming soon" button becomes a live link.
+- `contact`, `github`, `url`.
+
+For a GitHub Pages project URL, build with `NEXT_PUBLIC_BASE_PATH=/ShowShelf-Website` (the included workflow does this).
+In the repo go to Settings → Pages → Source: **GitHub Actions**.
 
 ## Structure
 
 ```
-index.html        page content
-css/style.css     styles (tokens mirror the app's theme)
-js/main.js        scroll-driven parallax, pinned phone tour, poster wall
-assets/brand      logo, wordmark, app icon (from the app repo)
-assets/fonts      Poppins and Inter (OFL)
-assets/screens    app screenshots
-assets/posters    poster crops used for the floating layers and wall
+src/app                 layout, metadata, page, /privacy, /terms
+src/components/sections one file per page section
+src/components/ui       Button, Phone, Poster, Ring, Stars, Switch, reveal primitives
+src/lib                 site config, content data, haptics
+public/screens          real app screenshots
+public/posters          poster artwork (TMDB), shown with attribution
+public/brand            original logo, wordmark and icon SVGs from the app repo
 ```
 
-## Things to update
+## Honesty notes
 
-- Store buttons in the "Your shelf is waiting" section (`#get`) are marked *Coming soon*. Replace them with real links when the app is published.
-- Swap screenshots in `assets/screens` (600 px wide WebP, status bar cropped) to refresh the tour.
-- TMDB attribution in the footer is required by TMDB's terms. Keep it.
+- Home, Library, Calendar, Profile and Discover phones are real screenshots. The title page and the interactive demos are recreations with illustrative data, and are labelled as such on the page.
+- Third-party scores and reviews are sample UI only, with sources named. No real reviews are shown.
+- Keep the TMDB attribution in the footer. Review `/privacy` and `/terms` before the app is published.
