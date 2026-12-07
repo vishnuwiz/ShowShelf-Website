@@ -97,7 +97,7 @@ export function Categories() {
             <AnimeFan fallback={<AnimeArt />} />
           </Panel>
         </Stagger>
-        <Reveal><p className="mt-6 text-xs text-mute/80">Poster artwork is supplied through TMDB, and anime artwork loads live from MyAnimeList through Jikan. All artwork belongs to its respective owners.</p></Reveal>
+        <Reveal><p className="mt-6 text-xs text-mute/80">Poster artwork is supplied through TMDB, and anime artwork comes from MyAnimeList. All artwork belongs to its respective owners.</p></Reveal>
       </div>
     </section>
   );
