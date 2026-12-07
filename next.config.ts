@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { site } from "./src/lib/site";
 
-// Set NEXT_PUBLIC_BASE_PATH=/ShowShelf-Website when hosting on a GitHub Pages project URL.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// Base path comes from the root config in src/lib/site.ts (empty = served from the domain root).
+const basePath = site.basePath;
 
 const config: NextConfig = {
   output: "export",
