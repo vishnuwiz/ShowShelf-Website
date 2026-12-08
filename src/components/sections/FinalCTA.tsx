@@ -31,7 +31,9 @@ export function FinalCTA() {
         <SplitHeading as="h2" text="Your next favourite story" accent="is waiting." className="h-xl mx-auto max-w-4xl" />
         <Reveal delay={0.3}><p className="mx-auto mt-6 max-w-lg text-lg text-mute">Bring your entertainment collection together with ShowShelf.</p></Reveal>
         <Reveal delay={0.4}>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <div className="mt-10"><Button href={site.webApp} size="lg" arrow>Open the web app</Button></div>
+          <p className="mt-3 text-sm text-mute">Free in your browser. Sign in and your shelf is the same as on your phone.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <StoreButton store="play" href={site.stores.googlePlay} />
             <StoreButton store="apple" href={site.stores.appStore} />
           </div>

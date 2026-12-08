@@ -23,6 +23,17 @@ Everything you are likely to change lives in `src/lib/site.ts`:
 For a GitHub Pages project URL, build with `NEXT_PUBLIC_BASE_PATH=/ShowShelf-Website` (the included workflow does this).
 In the repo go to Settings → Pages → Source: **GitHub Actions**.
 
+## Web app
+
+The ShowShelf web app is the Flutter app built for the web and served from `/app/` (`public/app`). Build it from the app repo and copy it here:
+
+```powershell
+cd ..\ShowShelf
+.\tool\build_web.ps1        # builds and replaces public\app in this repo
+```
+
+Then commit `public/app` and push. `public/app/index.html` in git is only a placeholder until the first real build is copied over it. `netlify.toml` makes `/app/*` revalidate on every visit so a new build is picked up straight away.
+
 ## Structure
 
 ```

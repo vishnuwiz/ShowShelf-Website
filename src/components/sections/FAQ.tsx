@@ -14,6 +14,7 @@ const faqs = [
   ["What statuses can I use?", "Watching, Completed, Plan to watch, On hold and Dropped, plus your own five-star rating for every title."],
   ["Can I get reminders for new episodes?", "Yes. The release calendar shows dates for titles on your shelf and every reminder has its own switch."],
   ["Is ShowShelf affiliated with TMDB, IMDb, Rotten Tomatoes or MyAnimeList?", "No. ShowShelf uses their data and is not endorsed or certified by them. All trademarks and artwork belong to their respective owners."],
+  ["Is there a web version?", "Yes. Open the web app from the button at the top of this page. It has the same features as the phone app: Home, Discover, Library, Calendar, Stats, reviews, where to watch and your profile. Sign in with the same account and your shelf is the same everywhere."],
   ["Where can I download it?", "Use the Google Play and App Store buttons at the bottom of this page. A button reads Coming soon until its store listing is live."],
 ];
 
