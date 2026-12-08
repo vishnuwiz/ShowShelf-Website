@@ -9,6 +9,8 @@ export const site = {
     googlePlay: null as string | null, // e.g. "https://play.google.com/store/apps/details?id=..."
     appStore: null as string | null,   // e.g. "https://apps.apple.com/app/id..."
   },
+  /** The web app (Flutter web build copied into public/app by tool/build_web.ps1 in the app repo). */
+  webApp: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/app/`,
   github: "https://github.com/vishnuwiz/ShowShelf",
   contact: "https://github.com/vishnuwiz/ShowShelf/issues",
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",

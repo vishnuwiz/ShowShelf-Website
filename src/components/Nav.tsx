@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Wordmark } from "./ui/Logo";
 import { Button } from "./ui/Button";
+import { site } from "@/lib/site";
 
 const links = [
   { id: "features", label: "Features" },
@@ -90,7 +91,10 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden sm:block"><Button href="#download" size="sm">Download App</Button></div>
+            <div className="hidden gap-2 sm:flex">
+              <Button href="#download" size="sm" variant="ghost">Download App</Button>
+              <Button href={site.webApp} size="sm">Open Web App</Button>
+            </div>
             <button
               ref={menuBtn}
               type="button"
@@ -141,7 +145,10 @@ export function Nav() {
               ))}
             </nav>
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
-              <Button href="#download" size="lg" arrow className="w-full" onClick={() => setOpen(false)}>Download App</Button>
+              <div className="flex flex-col gap-3">
+                <Button href={site.webApp} size="lg" arrow className="w-full">Open Web App</Button>
+                <Button href="#download" size="lg" variant="ghost" className="w-full" onClick={() => setOpen(false)}>Download App</Button>
+              </div>
             </motion.div>
           </motion.div>
         )}

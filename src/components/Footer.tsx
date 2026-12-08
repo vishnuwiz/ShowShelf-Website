@@ -2,7 +2,7 @@ import { Github } from "./ui/GithubIcon";
 import { Wordmark } from "./ui/Logo";
 import { site } from "@/lib/site";
 
-const nav = [["Features", "#features"], ["Discover", "#discover"], ["About", "#about"], ["FAQ", "#faq"], ["Download", "#download"]];
+const nav = [["Features", "#features"], ["Discover", "#discover"], ["About", "#about"], ["FAQ", "#faq"], ["Download", "#download"], ["Web app", site.webApp]];
 const legal = [["Privacy Policy", "/privacy/"], ["Terms of Service", "/terms/"]];
 
 export function Footer() {

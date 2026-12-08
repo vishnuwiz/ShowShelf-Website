@@ -6,6 +6,7 @@ import { Phone, Stage } from "../ui/Phone";
 import { PosterCard } from "../ui/Poster";
 import { SplitHeading, Reveal } from "../ui/Reveal";
 import { Button } from "../ui/Button";
+import { site } from "@/lib/site";
 import { DetailsScreen } from "../screens/DetailsScreen";
 import { posters } from "@/lib/data";
 import { ChevronDown } from "lucide-react";
@@ -100,7 +101,8 @@ export function Hero() {
         </Reveal>
         <Reveal delay={0.7}>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button href="#download" size="lg" arrow>Get ShowShelf</Button>
+            <Button href={site.webApp} size="lg" arrow>Open Web App</Button>
+            <Button href="#download" size="lg" variant="ghost">Get the app</Button>
             <Button href="#features" size="lg" variant="ghost">Explore Features</Button>
           </div>
         </Reveal>
